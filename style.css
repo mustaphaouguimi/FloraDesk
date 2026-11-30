@@ -1,3 +1,7 @@
+*{
+    
+    box-sizing: border-box;
+}
 .nav-btn{
     color: #374151;
     background-color: transparent;
