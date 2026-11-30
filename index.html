@@ -1,11 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">    
+    <link rel="stylesheet" href="style.css">
+<title>FloraDesk</title>
 </head>
 <body>
-    
-</body>
+    <aside class="w-64 fixed flex flex-col min-h-screen p-4 bg-gray-100">
+    <div class="flex items-center gap-2">
+        <i class="fa-solid fa-seedling text-2xl text-[#315343]"></i>
+        <h1 class="text-2xl font-bold text-[#315343]">
+            FloraDesk
+        </h1>
+    </div>
+    <nav class="flex flex-col mt-16 gap-2">
+        <button data-page="dashboard"
+            class="nav-btn active flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all">
+            <i class="fa-solid fa-table-cells-large w-4"></i>
+
+            Dashboard</button>
+        <button data-page="inventaire"
+            class="nav-btn  flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all">
+            <i class="fa-solid fa-boxes-stacked w-4"></i>
+
+            Inventaire</button>
+        <button data-page="meteo"
+            class="nav-btn flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all">
+            <i class="fa-solid fa-cloud-sun w-4"></i>
+
+            Météo</button>
+    </nav>
+    </aside>
+    <main>
+        <section id="dashboard" class="dashboard">
+            <h1>Dashboard</h1>
+
+
+        </section>
+        <section id="inventaire" class="page hidden">
+
+        </section>
+        <section id="weather" class="page hidden">
+
+        </section>
+    </main>
+    <script src="app.js"></script>
+    </body>
+
 </html>

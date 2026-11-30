@@ -1,0 +1,14 @@
+.nav-btn{
+    color: #374151;
+    background-color: transparent;
+    text-align: left;
+}
+
+.nav-btn:hover{
+    background-color: #f3f5f2;
+
+}
+.nav-btn.active{
+    background-color: #294638;
+    color: white;
+}
