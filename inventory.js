@@ -14,3 +14,21 @@ export async function afficher() {
     }
 }
 
+export function afficherPlantes(liste){
+    const container= document.getElementById("plants-container")
+    container.textContent="";
+    if(liste.length===0){
+        container.innerHTML=`
+        <p class ="text-gray-500 col-span-full text-center">Aucane plante trouvée</p>`
+        return
+    }
+    liste.forEach(plante=>{
+        afficherplant(plante)
+    })
+}
+
+export function rechercherPlantes(rechercher){
+    const plantes=JSON.parse(localStorage.getItem("plantes")) 
+    const resultat=plantes.plants.filter(plante=>plante.name.toLowerCase().includes(rechercher.toLowerCase()))
+    afficherPlantes(resultat)
+}

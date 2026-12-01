@@ -1,8 +1,9 @@
-import { afficher } from "./inventory.js"
+import { afficher ,rechercherPlantes} from "./inventory.js"
 
 const inventaire=document.getElementById("inventaire")
 const sections=document.querySelectorAll("main section")
 const navButtons=document.querySelectorAll(".nav-btn")
+const searchInput=document.getElementById("search-plant")
 navButtons.forEach(button=>{
     button.addEventListener('click',()=>{
         navButtons.forEach(btn=>{
@@ -49,3 +50,7 @@ document.querySelectorAll(".nav-btn").forEach(btn=>{
 if(inventaire){
     afficher()
 }
+
+searchInput.addEventListener("input",()=>{
+    rechercherPlantes(searchInput.value.trim())
+})

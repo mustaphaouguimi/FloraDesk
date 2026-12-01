@@ -19,7 +19,7 @@ export function afficherplant(plantes){
                     </div>
                 </div>
                 <div class="flex items-center justify-between pt-1">
-                    <span class="bg-[#E6F2E6] text-[#3A6B35] text-xs font-medium px-3 py-1 rounded-md">En stock</span>
+                    <span class="bg-[#E6F2E6] text-[#3A6B35] text-xs font-medium px-3 py-1 rounded-md">${plantes.quantity > 0 ? "En stock" : "Rupture"}</span>
                     <div class="flex items-center gap-3 text-gray-500">
                         <button type="button" aria-label="Modifier"
                             class="hover:text-gray-800 transition cursor-pointer">
