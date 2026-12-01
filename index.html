@@ -45,7 +45,7 @@
                 class="nav-btn active flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all">
                 <i class="fa-solid fa-table-cells-large w-4"></i>
 
-                Dashboard</button>
+                Tableau de bord</button>
             <button data-page="plantes"
                 class="nav-btn  flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all">
                 <i class="fa-solid fa-seedling text-2xl"></i>
@@ -58,30 +58,25 @@
                 Météo</button>
         </nav>
     </aside>
-    <main class="min-h-screen md:ml-64 p-6">
+    <main class="min-h-screen md:ml-64 p-4 md:p-6">
         <section id="dashboard" class="dashboard">
             <div class="flex justify-between gap-3">
-                <h1>Dashboard</h1>
-                <!-- <div class="relative w-64">
-                    <input type="text" placeholder="Rechercher..."
-                        class="w-full bg-gray-100 rounded-lg py-2 pl-3 pr-9 text-sm outline-none focus:ring-2 focus:ring-[#315343]">
-                    <i
-                        class="fa-solid fa-magnifying-glass text-gray-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none "></i>
-                </div> -->
+                <h1 class="text-2xl md:text-3xl font-bold text-[#315343]">Dashboard</h1>
+
             </div>
 
-            <div class="mt-16 grid grid-cols-1 md:grid-cols-4 items-center gap-6">
-                <div class="bg-gray-100 rounded-xl w-50 p-4 flex items-center gap-3">
-                    <div>
-                        <i class="fa-solid fa-seedling text-2xl text-[#315343]"></i>
-                    </div>
-                    <div>
+            <div class="mt-8 md:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <div class="bg-gray-100 rounded-xl  p-4 flex items-center gap-3 min-w-0">
+
+                    <i class="fa-solid fa-seedling text-2xl text-[#315343]"></i>
+
+                    <div class="min-w-0">
                         <span class="text-lg font-bold text-gray-900">120</span>
                         <p class="text-xs text-gray-500">Référances</p>
                     </div>
 
                 </div>
-                <div class="bg-gray-100 rounded-xl w-50  p-4 flex items-center gap-3">
+                <div class="bg-gray-100 rounded-xl p-4 flex items-center gap-3  min-w-0">
                     <div>
                         <i class="fa-solid fa-box text-2xl text-[#315343]"></i>
                     </div>
@@ -91,7 +86,7 @@
                     </div>
 
                 </div>
-                <div class="bg-gray-100 rounded-xl w-50 p-4 flex items-center gap-3">
+                <div class="bg-gray-100 rounded-xl p-4 flex items-center gap-3 min-w-0">
                     <div>
                         <i class="fa-solid fa-coins text-2xl text-[#315343]"></i>
                     </div>
@@ -101,7 +96,7 @@
                     </div>
 
                 </div>
-                <div class="bg-gray-100 rounded-xl border-1 border-red-200 w-50 p-4 flex items-center gap-3">
+                <div class="bg-gray-100 rounded-xl border-1 border-red-200 p-4 flex items-center gap-3  min-w-0">
                     <div>
                         <i class="fa-solid fa-triangle-exclamation text-2xl text-red-200"></i>
                     </div>
@@ -111,17 +106,12 @@
                     </div>
                 </div>
             </div>
-            <div class="mt-10 md:mt-30 flex flex-col lg:flex-row items-stretch lg:items-start  justify-between gap-6">
-                <div class="p-6 rounded-xl lg:w-fit">
+            <div class="mt-10 md:mt-30 flex flex-col lg:flex-row items-center lg:items-start justify-between gap-6">
+                <div class="lg:w-fit">
                     <p class="font-bold text-gray-800 mb-4">Répartition par catégorie</p>
-                    <div class="bg-gray-100 p-6 rounded-xl flex items-center gap-8 w-fit mt-16">
-                        <div class="w-32 h-32 rounded-full flex items-center justify-center shrink-0" style="background: conic-gradient(
-                  #2d9a6a 0% 40%,
-                  #2aa1e0 40% 75%,
-                  #f5b82e 75% 100%
-                )">
-                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gray-100"></div>
-                        </div>
+                    <div
+                        class="bg-gray-100 p-6 sm:p-6 rounded-xl flex flex-col sm:flex-row items-center gap-6 sm:gap-8 w-fit mt-16">
+
                         <div class="flex flex-col gap-3 w-full sm:min-w-44 sm:w-auto">
                             <div class="flex items-center justify-between gap-6">
                                 <div class="flex items-center gap-2.5">
@@ -149,20 +139,79 @@
                 </div>
 
                 <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
-                    alt="plantes" class="w-full h-auto sm:w-32 lg:w-auto lg:h-auto object-cover rounded-xl shrink-0">
+                    alt="plantes" class="w-full lg:w-1/3 h-48 sm:h-64 lg:h-auto object-cover rounded-xl shrink-0">
             </div>
 
 
 
         </section>
-        <section id="inventaire" class="page hidden">
+        <section id="inventaire" class="page">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Inventaire des plantes</h2>
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div class="relative w-full lg:w-72">
+                    <input type="text" id="search-plant" placeholder="Rechercher..."
+                        class="w-full  bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-sm outline-none focus:ring-2 focus:ring-[#315343]">
+                    <i
+                        class="fa-solid fa-magnifying-glass text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                </div>
+                <div class="felx flex-wrap items-center gap-3">
+                    <div class="relative">
+                        <select name="filtercategorie" id="filtercategorie"
+                            class="bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-sm outline-none">
+                            <option value="">catégorie</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                        </select>
+                    </div>
+                </div>
 
+
+
+
+                <button id="addplant" type="button"
+                    class="bg-[#315343] active:scale-95 text-white gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all cursor-pointer">
+                    Ajouter une plante</button>
+            </div>
+
+<div id="plants-container" class="grid grid-cols-1  sm:grid-cols-2 lg:grid-cols-3  xl:grid-cols-4 gap-5 mt-6 justify-items-center"></div>
+            <!-- <div class="w-full max-w-64 bg-gray-100 border border-[#2d9a6a] rounded-2xl p-3 flex flex-col gap-3">
+                <div class="bg-[#2aa1e0] rounded-xl h-44 flex items-center justify-center overflow-hidden">
+                    <img src="plants.png" alt="plante" class="h-full w-full object-cover">
+                </div>
+                <div class="flex flex-col items-start gap-2">
+                    <p class="text-base font-somibold text-gray-900 leading-snug">Monstera Deliciosa</p>
+                    <span class="bg-[#2d9a6a] text-gray-700 text-xs font-medium px-3 py-1 rounded-md">plantes
+                        d'intérieur</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between text-sm text-gray-800">
+                        <span>42 unités</span>
+                        <span class="text-sm font-semibold text-[#3A6B35]">350 DH</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                    <span class="bg-[#E6F2E6] text-[#3A6B35] text-xs font-medium px-3 py-1 rounded-md">En stock</span>
+                    <div class="flex items-center gap-3 text-gray-500">
+                        <button type="button" aria-label="Modifier"
+                            class="hover:text-gray-800 transition cursor-pointer">
+                            <i class="fa-solid fa-pen-to-square text-sm"></i>
+                        </button>
+                        <button type="button" aria-label="Modifier"
+                            class="hover:text-gray-800 transition cursor-pointer">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div> -->
         </section>
         <section id="weather" class="page hidden">
 
         </section>
     </main>
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
 </body>
 
 </html>

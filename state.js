@@ -1,0 +1,1 @@
+export let plantes=localStorage.getItem("plants")

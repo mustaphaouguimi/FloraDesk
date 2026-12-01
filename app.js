@@ -1,3 +1,7 @@
+import { afficher } from "./inventory.js"
+
+const inventaire=document.getElementById("inventaire")
+
 const navButtons=document.querySelectorAll(".nav-btn")
 navButtons.forEach(button=>{
     button.addEventListener('click',()=>{
@@ -12,9 +16,6 @@ const menuToggle=document.getElementById("menu-toggle")
 const sidebar=document.getElementById("sidebar")
 const closeSideBarbtn=document.getElementById("close-sidebar")
 const overlay=document.getElementById("sidebar-overlay")
-// menuToggle.addEventListener("click",()=>{
-//     sidebar.classList.toggle("-translate-x-full")
-// })
 
 function openSidebar(){
     sidebar.classList.remove("-translate-x-full")
@@ -25,8 +26,6 @@ function closeSideBar(){
     sidebar.classList.add("-translate-x-full")
     overlay?.classList.add("hidden")
 }
-
-
 
 menuToggle?.addEventListener("click",openSidebar);
 closeSideBarbtn?.addEventListener("click",closeSideBar)
@@ -39,3 +38,7 @@ document.querySelectorAll(".nav-btn").forEach(btn=>{
         }
     })
 })
+
+if(inventaire){
+    afficher()
+}
