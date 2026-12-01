@@ -1,15 +1,22 @@
 import { afficher } from "./inventory.js"
 
 const inventaire=document.getElementById("inventaire")
-
+const sections=document.querySelectorAll("main section")
 const navButtons=document.querySelectorAll(".nav-btn")
 navButtons.forEach(button=>{
     button.addEventListener('click',()=>{
         navButtons.forEach(btn=>{
             btn.classList.remove("active")
         })
-        button.classList.add("active")
+        button.classList.add("active");
+
+        sections.forEach(section=>{
+            section.classList.add("hidden")
+        })
+    const page=button.dataset.page
+    document.getElementById(page)?.classList.remove("hidden")
     })
+    
 })
 
 const menuToggle=document.getElementById("menu-toggle")
