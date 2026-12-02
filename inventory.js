@@ -27,8 +27,26 @@ export function afficherPlantes(liste){
     })
 }
 
-export function rechercherPlantes(rechercher){
+export function rechercherPlantes(rechercher ,categorie){
     const plantes=JSON.parse(localStorage.getItem("plantes")) 
-    const resultat=plantes.plants.filter(plante=>plante.name.toLowerCase().includes(rechercher.toLowerCase()))
+    const resultat=plantes.plants.filter(plante=>{
+        const matchName=plante.name.toLowerCase().includes(rechercher.toLowerCase())
+        const matchCategory=categorie==="" || plante.category===categorie;
+        return matchName && matchCategory
+    })
     afficherPlantes(resultat)
 }
+
+const btnSupprimer=document.getElementById("btn-supprimer")
+const plantsContainer=document.getElementById("plants-container")
+
+
+plantsContainer.addEventListener("click",(e)=>{
+    const btn=e.target.closest('button')
+    const id=Number(btn.dataset.id)
+    try {
+        const response= fetch(``)
+    } catch (error) {
+        
+    }
+})

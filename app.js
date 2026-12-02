@@ -4,6 +4,7 @@ const inventaire=document.getElementById("inventaire")
 const sections=document.querySelectorAll("main section")
 const navButtons=document.querySelectorAll(".nav-btn")
 const searchInput=document.getElementById("search-plant")
+const filterSelect=document.getElementById("filtercategorie")
 navButtons.forEach(button=>{
     button.addEventListener('click',()=>{
         navButtons.forEach(btn=>{
@@ -51,6 +52,8 @@ if(inventaire){
     afficher()
 }
 
-searchInput.addEventListener("input",()=>{
-    rechercherPlantes(searchInput.value.trim())
-})
+function appliquerFiltres(){
+    rechercherPlantes(searchInput.value.trim(), filterSelect.value)
+}
+searchInput.addEventListener("input",appliquerFiltres)
+filterSelect.addEventListener("change",appliquerFiltres)

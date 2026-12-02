@@ -1,9 +1,8 @@
-import { afficher } from "./inventory.js";
-import { plantes } from "./state.js"
+
 const plantsContainer=document.getElementById("plants-container")
 
 export function afficherplant(plantes){
-    const card=`<div class="w-full max-w-64 bg-gray-100 border border-[#2d9a6a] rounded-2xl p-3 flex flex-col gap-3">
+    const card=`<div  class="w-full max-w-64 bg-gray-100 border border-[#2d9a6a] rounded-2xl p-3 flex flex-col gap-3">
                 <div class="bg-[#2aa1e0] rounded-xl h-44 flex items-center justify-center overflow-hidden">
                     <img src="${plantes.image}" alt="${plantes.name}" class="h-full w-full object-cover">
                 </div>
@@ -14,18 +13,18 @@ export function afficherplant(plantes){
                 </div>
                 <div class="flex flex-col gap-1">
                     <div class="flex items-center justify-between text-sm text-gray-800">
-                        <span>${plantes.quantity}unités</span>
+                        <span>quantité :${plantes.quantity}</span>
                         <span class="text-sm font-semibold text-[#3A6B35]">${plantes.price} DH</span>
                     </div>
                 </div>
                 <div class="flex items-center justify-between pt-1">
-                    <span class="bg-[#E6F2E6] text-[#3A6B35] text-xs font-medium px-3 py-1 rounded-md">${plantes.quantity > 0 ? "En stock" : "Rupture"}</span>
+                    <span class="${plantes.quantity>5?'bg-[#E6F2E6] text-[#3A6B35]':'bg-red-200 text-red-700'}  text-xs font-medium px-3 py-1 rounded-md">${plantes.quantity > 5 ? "En stock" : "Critique"}</span>
                     <div class="flex items-center gap-3 text-gray-500">
                         <button type="button" aria-label="Modifier"
                             class="hover:text-gray-800 transition cursor-pointer">
                             <i class="fa-solid fa-pen-to-square text-sm"></i>
                         </button>
-                        <button type="button" aria-label="Modifier"
+                        <button type="button" data-id="${plantes.id}" aria-label="Supprimer" id="btn-supprimer"
                             class="hover:text-gray-800 transition cursor-pointer">
                             <i class="fa-solid fa-trash-can text-sm"></i>
                         </button>
