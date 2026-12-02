@@ -25,7 +25,7 @@ export function afficherplant(plantes){
                             <i class="fa-solid fa-pen-to-square text-sm"></i>
                         </button>
                         <button type="button" data-id="${plantes.id}" aria-label="Supprimer" id="btn-supprimer"
-                            class="hover:text-gray-800 transition cursor-pointer">
+                            class="btn-delate hover:text-gray-800 transition cursor-pointer">
                             <i class="fa-solid fa-trash-can text-sm"></i>
                         </button>
                     </div>

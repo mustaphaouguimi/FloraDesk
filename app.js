@@ -1,10 +1,12 @@
-import { afficher ,rechercherPlantes} from "./inventory.js"
+import { afficher ,rechercherPlantes,supprimer} from "./inventory.js"
 
 const inventaire=document.getElementById("inventaire")
 const sections=document.querySelectorAll("main section")
 const navButtons=document.querySelectorAll(".nav-btn")
 const searchInput=document.getElementById("search-plant")
 const filterSelect=document.getElementById("filtercategorie")
+const plantsContainer=document.getElementById("plants-container")
+
 navButtons.forEach(button=>{
     button.addEventListener('click',()=>{
         navButtons.forEach(btn=>{
@@ -57,3 +59,12 @@ function appliquerFiltres(){
 }
 searchInput.addEventListener("input",appliquerFiltres)
 filterSelect.addEventListener("change",appliquerFiltres)
+
+
+plantsContainer.addEventListener("click",(e)=>{
+    const btn=e.target.closest(".btn-delate");
+    if(btn){
+        const id=btn.dataset.id
+        supprimer(id)
+    }
+})
