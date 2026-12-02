@@ -1,5 +1,4 @@
-import { afficher ,rechercherPlantes,supprimer} from "./inventory.js"
-
+import { afficher ,rechercherPlantes,supprimer,ouvrirModification,modifier} from "./inventory.js"
 const inventaire=document.getElementById("inventaire")
 const sections=document.querySelectorAll("main section")
 const navButtons=document.querySelectorAll(".nav-btn")
@@ -66,5 +65,31 @@ plantsContainer.addEventListener("click",(e)=>{
     if(btn){
         const id=btn.dataset.id
         supprimer(id)
+        return
+    }
+    const btnUpdate=e.target.closest(".btn-update")
+    if(btnUpdate){
+        ouvrirModification(btnUpdate.dataset.id)
     }
 })
+
+const updateDialog=document.getElementById("updateDialog")
+const updateForm=document.getElementById("updateForm")
+updateForm.addEventListener("submit", (e)=>{
+    e.preventDefault()
+    modifier(
+        document.getElementById("editPlant").value,
+        document.getElementById("plantName").value.trim(),
+        Number(document.getElementById("plantPrice").value),
+        document.getElementById("category").value.trim(),
+        Number(document.getElementById("quantity").value),
+
+
+
+    )
+    updateDialog.close()
+    appliquerFiltres()
+})
+ document.getElementById("closebtnupdete").addEventListener('click',()=>{
+    updateDialog.close()
+ })

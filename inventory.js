@@ -1,4 +1,5 @@
 import {afficherplant} from "./ui.js"
+let plantes=JSON.parse(localStorage.getItem("plantes")) 
 
 export async function afficher() {
     try {
@@ -7,8 +8,10 @@ export async function afficher() {
         const response = await fetch("./plants.json")
         if (!response.ok) throw new Error(response.status)
         const data = await response.json()
+        console.log(data)
         plantes=data.plants
-        localStorage.setItem("plantes",JSON.stringify(data))
+        console.log("pl",plantes)
+        localStorage.setItem("plantes",JSON.stringify(plantes))
         }
         plantes.forEach((element) => {
             afficherplant(element)
@@ -30,6 +33,7 @@ export function afficherPlantes(liste){
         afficherplant(plante)
     })
 }
+console.log(plantes)
 
 export function rechercherPlantes(rechercher ,categorie){
     const plantes=JSON.parse(localStorage.getItem("plantes")) 
@@ -46,11 +50,29 @@ const plantsContainer=document.getElementById("plants-container")
 
 
 export function supprimer(id){
-  let plantes=JSON.parse(localStorage.getItem("plantes")) 
+    let plantes=JSON.parse(localStorage.getItem("plantes"))
   console.log(plantes)
 
     plantes=plantes.filter(plante=>plante.id!=id);
     localStorage.setItem("plantes",JSON.stringify(plantes))
     afficherPlantes(plantes)
 
+}
+
+export function ouvrirModification(id){
+    const plantes=JSON.parse(localStorage.getItem('plantes'))
+    const plante=plantes.find(p=>p.id==id)
+    if(!plante) return
+    document.getElementById("editPlant").value=plante.id
+    document.getElementById("plantName").value=plante.name
+    document.getElementById("plantPrice").value=plante.price
+    document.getElementById("category").value=plante.category
+    document.getElementById("quantity").value=plante.category
+document.getElementById("updateDialog").showModal()
+}
+
+export function modifier(id,name,price,category,quantity){
+    let plantes=JSON.parse(localStorage.getItem("plantes"))
+    plantes=plantes.map(p=>p.id==id?{...p,name,price,category,quantity}:p)
+    localStorage.setItem("plantes",JSON.stringify(plantes))
 }

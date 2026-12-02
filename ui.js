@@ -20,8 +20,8 @@ export function afficherplant(plantes){
                 <div class="flex items-center justify-between pt-1">
                     <span class="${plantes.quantity>5?'bg-[#E6F2E6] text-[#3A6B35]':'bg-red-200 text-red-700'}  text-xs font-medium px-3 py-1 rounded-md">${plantes.quantity > 5 ? "En stock" : "Critique"}</span>
                     <div class="flex items-center gap-3 text-gray-500">
-                        <button type="button" aria-label="Modifier"
-                            class="hover:text-gray-800 transition cursor-pointer">
+                        <button type="button" data-id="${plantes.id}" aria-label="Modifier"
+                            class="btn-update hover:text-gray-800 transition cursor-pointer">
                             <i class="fa-solid fa-pen-to-square text-sm"></i>
                         </button>
                         <button type="button" data-id="${plantes.id}" aria-label="Supprimer" id="btn-supprimer"
@@ -30,7 +30,10 @@ export function afficherplant(plantes){
                         </button>
                     </div>
                 </div>
-            </div>`;
+            </div>
+            `;
            
  plantsContainer.innerHTML+=card
 }
+
+
