@@ -1,4 +1,4 @@
-import { afficher ,rechercherPlantes,supprimer,ouvrirModification,modifier} from "./inventory.js"
+import { afficher ,rechercherPlantes,supprimer,ouvrirModification,modifier,ajouter} from "./inventory.js"
 const inventaire=document.getElementById("inventaire")
 const sections=document.querySelectorAll("main section")
 const navButtons=document.querySelectorAll(".nav-btn")
@@ -92,4 +92,26 @@ updateForm.addEventListener("submit", (e)=>{
 })
  document.getElementById("closebtnupdete").addEventListener('click',()=>{
     updateDialog.close()
+ })
+
+
+ document.getElementById("addplant").addEventListener("click",()=>{
+    updateForm.reset()
+    document.getElementById("editPlant").value=""
+    updateDialog.showModal()
+ })
+
+
+ updateForm.addEventListener("submit",(e)=>{
+    e.preventDefault()
+    const id=  document.getElementById("editPlant").value
+    const name=    document.getElementById("plantName").value.trim()
+    const price=   Number(document.getElementById("plantPrice").value)
+    const category=  document.getElementById("category").value.trim()
+    const quantity=   Number(document.getElementById("quantity").value)
+     const image=document.getElementById("plantImage").value.trim()
+     ajouter(name,price, category,quantity,quantity,image)
+
+     updateDialog.close()
+     appliquerFiltres()
  })

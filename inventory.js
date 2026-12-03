@@ -67,7 +67,7 @@ export function ouvrirModification(id){
     document.getElementById("plantName").value=plante.name
     document.getElementById("plantPrice").value=plante.price
     document.getElementById("category").value=plante.category
-    document.getElementById("quantity").value=plante.category
+    document.getElementById("quantity").value=plante.quantity
 document.getElementById("updateDialog").showModal()
 }
 
@@ -75,4 +75,19 @@ export function modifier(id,name,price,category,quantity){
     let plantes=JSON.parse(localStorage.getItem("plantes"))
     plantes=plantes.map(p=>p.id==id?{...p,name,price,category,quantity}:p)
     localStorage.setItem("plantes",JSON.stringify(plantes))
+}
+
+export function ajouter(name,price,category,quantity,image){
+    const plantes=JSON.parse(localStorage.getItem('plantes'))
+    const newPlant={
+        id:Date.now(),
+        name,
+        price,
+        category,quantity,
+        image:image|| "https://unsplash.com/fr/photos/siege-confortable-cote-hublot-avec-une-belle-vue-sur-le-port-7fyIE_beKr0"
+    }
+    console.log("image",image)
+    plantes.push(newPlant)
+    localStorage.setItem("plantes",JSON.stringify(plantes))
+
 }
