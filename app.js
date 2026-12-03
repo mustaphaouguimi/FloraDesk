@@ -83,9 +83,6 @@ updateForm.addEventListener("submit", (e)=>{
         Number(document.getElementById("plantPrice").value),
         document.getElementById("category").value.trim(),
         Number(document.getElementById("quantity").value),
-
-
-
     )
     updateDialog.close()
     appliquerFiltres()
@@ -105,13 +102,16 @@ updateForm.addEventListener("submit", (e)=>{
  updateForm.addEventListener("submit",(e)=>{
     e.preventDefault()
     const id=  document.getElementById("editPlant").value
-    const name=    document.getElementById("plantName").value.trim()
-    const price=   Number(document.getElementById("plantPrice").value)
+    const name= document.getElementById("plantName").value.trim()
+    const price=Number(document.getElementById("plantPrice").value)
     const category=  document.getElementById("category").value.trim()
-    const quantity=   Number(document.getElementById("quantity").value)
+    const quantity= Number(document.getElementById("quantity").value)
      const image=document.getElementById("plantImage").value.trim()
-     ajouter(name,price, category,quantity,quantity,image)
-
+     if(id){
+        modifier(id,name,price,category,quantity)
+     }else{
+     ajouter(name,price, category,quantity,image)
+}
      updateDialog.close()
      appliquerFiltres()
  })

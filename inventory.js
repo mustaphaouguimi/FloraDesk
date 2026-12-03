@@ -68,7 +68,7 @@ export function ouvrirModification(id){
     document.getElementById("plantPrice").value=plante.price
     document.getElementById("category").value=plante.category
     document.getElementById("quantity").value=plante.quantity
-document.getElementById("updateDialog").showModal()
+    document.getElementById("updateDialog").showModal()
 }
 
 export function modifier(id,name,price,category,quantity){
@@ -84,7 +84,7 @@ export function ajouter(name,price,category,quantity,image){
         name,
         price,
         category,quantity,
-        image:image|| "https://unsplash.com/fr/photos/siege-confortable-cote-hublot-avec-une-belle-vue-sur-le-port-7fyIE_beKr0"
+image: image || "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=400&q=80"
     }
     console.log("image",image)
     plantes.push(newPlant)
