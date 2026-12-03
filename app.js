@@ -77,15 +77,49 @@ plantsContainer.addEventListener("click",(e)=>{
 
 const updateDialog=document.getElementById("updateDialog")
 const updateForm=document.getElementById("updateForm")
+const priceRegix=/^\d{1,6}(.d{1,2})?$/
+const nameRegix=/^[A-Za-zÀ-ÿ' -]{2,50}$/
+const categoryRegix=/^[A-Za-zÀ-ÿ' -]{2,50}$/
+const quantityRegix=/^\d+$/  
+
 updateForm.addEventListener("submit", (e)=>{
     e.preventDefault()
+const editPlant= document.getElementById("editPlant").value.trim()
+console.log(editPlant)
+const plantName= document.getElementById("plantName").value.trim()
+console.log(plantName)
+const plantPrice=(document.getElementById("plantPrice").value)
+console.log(plantPrice)
+const category=document.getElementById("category").value.trim()
+console.log(category)
+const quantity=(document.getElementById("quantity").value)
+if(!nameRegix.test(plantName)){
+    alert("nom invalid: utilisez 2 à 30 lettres")
+    return
+}
+if(!priceRegix.test(plantPrice)||Number(plantPrice)<=0){
+    alert("prix invalid")
+    return
+}
+if(!categoryRegix.test(category)){
+    alert("category invalid")
+    return
+}
+if(!quantityRegix.test(quantity)){
+    alert("quantité invalide")
+    return
+}
+if(editPlant){
     modifier(
-        document.getElementById("editPlant").value,
-        document.getElementById("plantName").value.trim(),
-        Number(document.getElementById("plantPrice").value),
-        document.getElementById("category").value.trim(),
-        Number(document.getElementById("quantity").value),
+        editPlant,
+        plantName,
+        plantPrice,
+        category,
+        quantity
     )
+    }else{
+        ajouter(plantName,plantPrice,category,quantity)
+    }
     updateDialog.close()
     appliquerFiltres()
 })
@@ -101,19 +135,19 @@ updateForm.addEventListener("submit", (e)=>{
  })
 
 
- updateForm.addEventListener("submit",(e)=>{
-    e.preventDefault()
-    const id=  document.getElementById("editPlant").value
-    const name= document.getElementById("plantName").value.trim()
-    const price=Number(document.getElementById("plantPrice").value)
-    const category=  document.getElementById("category").value.trim()
-    const quantity= Number(document.getElementById("quantity").value)
-     const image=document.getElementById("plantImage").value.trim()
-     if(id){
-        modifier(id,name,price,category,quantity)
-     }else{
-     ajouter(name,price, category,quantity,image)
-}
-     updateDialog.close()
-     appliquerFiltres()
- })
+//  updateForm.addEventListener("submit",(e)=>{
+//     e.preventDefault()
+//     const id=  document.getElementById("editPlant").value
+//     const name= document.getElementById("plantName").value.trim()
+//     const price=Number(document.getElementById("plantPrice").value)
+//     const category=  document.getElementById("category").value.trim()
+//     const quantity= Number(document.getElementById("quantity").value)
+//      const image=document.getElementById("plantImage").value.trim()
+//      if(id){
+//         modifier(id,name,price,category,quantity)
+//      }else{
+//      ajouter(name,price, category,quantity,image)
+// }
+//      updateDialog.close()
+//      appliquerFiltres()
+//  })
