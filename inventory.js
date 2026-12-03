@@ -35,13 +35,30 @@ export function afficherPlantes(liste){
 }
 console.log(plantes)
 
-export function rechercherPlantes(rechercher ,categorie){
+export function rechercherPlantes(rechercher ,categorie,tri){
     const plantes=JSON.parse(localStorage.getItem("plantes")) 
     const resultat=plantes.filter(plante=>{
         const matchName=plante.name.toLowerCase().includes(rechercher.toLowerCase())
         const matchCategory=categorie==="" || plante.category===categorie;
         return matchName && matchCategory
     })
+    switch(tri){
+        case "nom (A-Z)":
+            resultat.sort((a,b)=>a.name.localeCompare(b.name))
+            break
+        case "nom (Z-A)":
+            resultat.sort((a,b)=>b.name.localeCompare(a.name)) 
+            break  
+        case "prix croissant" :
+            resultat.sort((a,b)=>a.price-b.price)
+            break
+        case "prix décroissant" :
+            resultat.sort((a,b)=>b.price-a.price)
+            break
+        case "quantité"   :
+            resultat.sort((a,b)=>b.quantity-a.quantity)
+            break        
+    }
     afficherPlantes(resultat)
 }
 

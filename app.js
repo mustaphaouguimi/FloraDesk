@@ -5,7 +5,8 @@ const navButtons=document.querySelectorAll(".nav-btn")
 const searchInput=document.getElementById("search-plant")
 const filterSelect=document.getElementById("filtercategorie")
 const plantsContainer=document.getElementById("plants-container")
-
+const tripar=document.getElementById("tripar")
+console.log(tripar)
 navButtons.forEach(button=>{
     button.addEventListener('click',()=>{
         navButtons.forEach(btn=>{
@@ -54,10 +55,11 @@ if(inventaire){
 }
 
 function appliquerFiltres(){
-    rechercherPlantes(searchInput.value.trim(), filterSelect.value)
+    rechercherPlantes(searchInput.value.trim(), filterSelect.value,tripar.value)
 }
 searchInput.addEventListener("input",appliquerFiltres)
 filterSelect.addEventListener("change",appliquerFiltres)
+tripar.addEventListener("change",appliquerFiltres)
 
 
 plantsContainer.addEventListener("click",(e)=>{
