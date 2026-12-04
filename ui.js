@@ -1,6 +1,6 @@
 
 const plantsContainer=document.getElementById("plants-container")
-
+const kpis=document.getElementById("kpis")
 export function afficherplant(plantes){
     const card=`<div  class="w-full max-w-64 bg-gray-100 border border-[#2d9a6a] rounded-2xl p-3 flex flex-col gap-3">
                 <div class="bg-[#2aa1e0] rounded-xl h-44 flex items-center justify-center overflow-hidden">
@@ -34,6 +34,76 @@ export function afficherplant(plantes){
             `;
            
  plantsContainer.innerHTML+=card
+}
+let plantes=JSON.parse(localStorage.getItem("plantes"))
+
+for (const element of plantes) {
+ console.log(element.price,typeof element.quantity)   
+}
+console.log(typeof(plantes))
+const valeurTotal=plantes.reduce((acc,plante)=>{
+    return acc+(plante.price*plante.quantity)
+},0)
+
+console.log(valeurTotal)
+console.log(typeof(plantes.quantity))
+
+const qteTotal=plantes.reduce((acc,plante)=>{
+    return acc + Number(plante.quantity)
+},0)
+console.log("gati",qteTotal)
+
+let totalCategories=new Set(
+    plantes.map(plante=>(plante.category))
+)
+console.log(totalCategories.size)
+let stockcritique=plantes.filter(plante=>plante.quantity<=5)
+console.log(stockcritique.length)
+let percentage=plantes.filter(plante=>plante.category==="Aromatique")
+console.log("pecetage",percentage)
+
+export function calculeKpis(){
+    kpis.innerHTML+=`
+    <div class="bg-gray-100 rounded-xl  p-4 flex items-center gap-3 min-w-0">
+
+                    <i class="fa-solid fa-seedling text-2xl text-[#315343]"></i>
+
+                    <div class="min-w-0">
+                        <span class="text-lg font-bold text-gray-900">${totalCategories.size}</span>
+                        <p class="text-xs text-gray-500">Référances</p>
+                    </div>
+
+                </div>
+                <div class="bg-gray-100 rounded-xl p-4 flex items-center gap-3  min-w-0">
+                    <div>
+                        <i class="fa-solid fa-box text-2xl text-[#315343]"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-gray-900">${qteTotal}</span>
+                        <p class="text-xs text-gray-500">Qté total</p>
+                    </div>
+
+                </div>
+                <div class="bg-gray-100 rounded-xl p-4 flex items-center gap-3 min-w-0">
+                    <div>
+                        <i class="fa-solid fa-coins text-2xl text-[#315343]"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-gray-900">${valeurTotal} MAD</span>
+                        <p class="text-xs text-gray-500">Valeur totale</p>
+                    </div>
+                    </div>
+                <div class="bg-gray-100 rounded-xl border-1 border-red-200 p-4 flex items-center gap-3 min-w-0">
+                    <div>
+                        <i class="fa-solid fa-triangle-exclamation text-2xl text-red-200"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-gray-900">Stock critique</span>
+                        <p class="text-xs text-red-500">${stockcritique.length} plantes</p>
+                    </div>
+                </div>
+            </div>
+    `
 }
 
 

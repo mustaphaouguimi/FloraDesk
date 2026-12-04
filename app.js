@@ -1,4 +1,5 @@
 import { afficher ,rechercherPlantes,supprimer,ouvrirModification,modifier,ajouter} from "./inventory.js"
+import { calculeKpis } from "./ui.js"
 const inventaire=document.getElementById("inventaire")
 const sections=document.querySelectorAll("main section")
 const navButtons=document.querySelectorAll(".nav-btn")
@@ -6,6 +7,7 @@ const searchInput=document.getElementById("search-plant")
 const filterSelect=document.getElementById("filtercategorie")
 const plantsContainer=document.getElementById("plants-container")
 const tripar=document.getElementById("tripar")
+let kpis=document.getElementById("kpis")
 console.log(tripar)
 navButtons.forEach(button=>{
     button.addEventListener('click',()=>{
@@ -151,3 +153,38 @@ if(editPlant){
 //      updateDialog.close()
 //      appliquerFiltres()
 //  })
+
+
+let plantes=JSON.parse(localStorage.getItem("plantes"))
+
+for (const element of plantes) {
+ console.log(element.price,typeof element.quantity)   
+}
+console.log(typeof(plantes))
+const valeurTotal=plantes.reduce((acc,plante)=>{
+    return acc+(plante.price*plante.quantity)
+},0)
+
+console.log(valeurTotal)
+console.log(typeof(plantes.quantity))
+
+const qteTotal=plantes.reduce((acc,plante)=>{
+    return acc + Number(plante.quantity)
+},0)
+console.log("gati",qteTotal)
+
+let totalCategories=new Set(
+    plantes.map(plante=>(plante.category))
+)
+console.log(totalCategories.size)
+let stockcritique=plantes.filter(plante=>plante.quantity<=5)
+console.log(stockcritique.length)
+let tolatcate=plantes.filter(plante=>plante.category)
+console.log(tolatcate.length)
+let percentage=plantes.filter(plante=>plante.category==="Aromatique")
+console.log("pecetage",percentage.length)
+let aromatiquepercentage=(percentage.length/tolatcate.length)*100
+console.log(aromatiquepercentage)
+if(kpis){
+    calculeKpis()
+}
