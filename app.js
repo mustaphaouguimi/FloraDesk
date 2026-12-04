@@ -1,5 +1,6 @@
 import { afficher ,rechercherPlantes,supprimer,ouvrirModification,modifier,ajouter} from "./inventory.js"
-import { calculeKpis ,calculePercentage} from "./ui.js"
+import { calculeKpis ,calculePercentage,displayAdvice,displayWeather} from "./ui.js"
+import { getWeather } from "./weather.js"
 const inventaire=document.getElementById("inventaire")
 const sections=document.querySelectorAll("main section")
 const navButtons=document.querySelectorAll(".nav-btn")
@@ -8,6 +9,8 @@ const filterSelect=document.getElementById("filtercategorie")
 const plantsContainer=document.getElementById("plants-container")
 const tripar=document.getElementById("tripar")
 let kpis=document.getElementById("kpis")
+const cityInput=document.getElementById("city-input")
+const searchBtn=document.getElementById("search-city")
 console.log(tripar)
 navButtons.forEach(button=>{
     button.addEventListener('click',()=>{
@@ -68,6 +71,8 @@ plantsContainer.addEventListener("click",(e)=>{
     const btn=e.target.closest(".btn-delate");
     if(btn){
         const id=btn.dataset.id
+        const confirmation=confirm("Voulez-vous vraiment supprimer cette plante?")
+        if(confirmation)
         supprimer(id)
         return
     }
@@ -137,54 +142,7 @@ if(editPlant){
  })
 
 
-//  updateForm.addEventListener("submit",(e)=>{
-//     e.preventDefault()
-//     const id=  document.getElementById("editPlant").value
-//     const name= document.getElementById("plantName").value.trim()
-//     const price=Number(document.getElementById("plantPrice").value)
-//     const category=  document.getElementById("category").value.trim()
-//     const quantity= Number(document.getElementById("quantity").value)
-//      const image=document.getElementById("plantImage").value.trim()
-//      if(id){
-//         modifier(id,name,price,category,quantity)
-//      }else{
-//      ajouter(name,price, category,quantity,image)
-// }
-//      updateDialog.close()
-//      appliquerFiltres()
-//  })
 
-
-let plantes=JSON.parse(localStorage.getItem("plantes"))
-
-for (const element of plantes) {
- console.log(element.price,typeof element.quantity)   
-}
-console.log(typeof(plantes))
-const valeurTotal=plantes.reduce((acc,plante)=>{
-    return acc+(plante.price*plante.quantity)
-},0)
-
-console.log(valeurTotal)
-console.log(typeof(plantes.quantity))
-
-const qteTotal=plantes.reduce((acc,plante)=>{
-    return acc + Number(plante.quantity)
-},0)
-console.log("gati",qteTotal)
-
-let totalCategories=new Set(
-    plantes.map(plante=>(plante.category))
-)
-console.log(totalCategories.size)
-let stockcritique=plantes.filter(plante=>plante.quantity<=5)
-console.log(stockcritique.length)
-let tolatcate=plantes.filter(plante=>plante.category)
-console.log(tolatcate.length)
-let percentage=plantes.filter(plante=>plante.category==="Aromatique")
-console.log("pecetage",percentage.length)
-let aromatiquepercentage=(percentage.length/tolatcate.length)*100
-console.log(aromatiquepercentage)
 if(kpis){
     calculeKpis()
 }
@@ -192,3 +150,32 @@ if(kpis){
 if(percentage){
     calculePercentage()
 }
+
+
+
+
+async function searchWeather(){
+    const city=cityInput.value.trim()
+    if(!city){
+        alert("veuillez saisir une ville")
+        return;
+    }
+    searchBtn.disabled=true;
+    searchBtn.textContent="chargement...";
+    const weather=await getWeather(city)
+    if(weather){
+        displayWeather(weather);
+        displayAdvice(weather)
+    } else{
+        alert("Ville introuvable ou erreur de connexion")
+    }
+    searchBtn.disabled=false;
+    searchBtn.textContent="chercher"
+}
+
+searchBtn.addEventListener("click",searchWeather)
+cityInput.addEventListener("keydown",(e)=>{
+    if(e.key==="Enter"){
+        searchWeather
+    }
+})

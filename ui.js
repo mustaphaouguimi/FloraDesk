@@ -41,7 +41,6 @@ let plantes=JSON.parse(localStorage.getItem("plantes"))
 for (const element of plantes) {
  console.log(element.price,typeof element.quantity)   
 }
-console.log(typeof(plantes))
 const valeurTotal=plantes.reduce((acc,plante)=>{
     return acc+(plante.price*plante.quantity)
 },0)
@@ -141,14 +140,14 @@ export function calculePercentage(){
                             </div>
                             <div class="flex items-center justify-between gap-6">
                                 <div class="flex items-center gap-2.5">
-                                    <span class="w-3 h-3 rounded-full bg-[#f5b82e] inline-block"></span>
+                                    <span class="w-3 h-3 rounded-full bg-[black] inline-block"></span>
                                     <span class="text-sm font-medium text-gray-700">Succulente</span>
                                 </div>
                                 <span class="text-sm font-medium text-gray-800">${(succulente.length/len)*100} %</span>
                             </div>
                             <div class="flex items-center justify-between gap-6">
                                 <div class="flex items-center gap-2.5">
-                                    <span class="w-3 h-3 rounded-full bg-[#f5b82e] inline-block"></span>
+                                    <span class="w-3 h-3 rounded-full bg-[blue] inline-block"></span>
                                     <span class="text-sm font-medium text-gray-700">intérieur</span>
                                 </div>
                                 <span class="text-sm font-medium text-gray-800">${(intérieur.length/len)*100} %</span>
@@ -157,3 +156,50 @@ export function calculePercentage(){
     `
 }
 
+export function displayWeather(weather){
+
+    document.getElementById("city-name").textContent=weather.city
+    document.getElementById("temperature").textContent=`${weather.temperature_2m} °c`
+    document.getElementById("humidity").textContent=`${weather.relative_humidity_2m} %`
+    
+    document.getElementById("wind").textContent =
+        `${weather.wind_speed_10m} km/h`;
+  const code =weather.weather_code
+  let description="Inconu";
+
+  if(code===0) description="Ensoleillé";
+  else if([1,2].includes(code)) description="Pariellement nuageux"
+  else if(code===3) description="Nuageux"
+  else if([45,48].includes(code)) description="brouillard"
+  else if([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code))
+        description = "Pluvieux";
+     else if ([71, 73, 75, 77, 85, 86].includes(code))
+        description = "Neigeux";
+    else if ([95, 96, 99].includes(code))
+        description = "Orageux";
+    
+    document.getElementById("weather-description").textContent=description
+    document.getElementById("weather-card").classList.remove("hidden")
+}
+
+export function displayAdvice(weather){
+    let title="";
+    let desciption=""
+    const temp=weather.temperature_2m
+    const code=weather.weather_code
+     if([51,53,55,61,63,65,80,81,82].includes(code)){
+        title="Attention à l'arrosage";
+        desciption="la pluie est prévue. evitez d'arroser plantes"
+     } else if(temp >=30){
+        title="forte chaleur aujourd'hui";
+        desciption="Arrosez vos plantes tot le matin ou en soirée"
+     } else if(temp<=5){
+        title="Attention au froid";
+        desciption="Protégez les plantes sensibles aux basses températures"
+     } else{
+        title="Bonne journée pour vos plantes"
+        desciption="Vérifiez l'humidité du sol et arrosez si nécessaire" 
+     }
+     document.getElementById("advice-title").textContent=title;
+     document.getElementById("advice-description").textContent=desciption;
+}
