@@ -1,5 +1,5 @@
 import { afficher ,rechercherPlantes,supprimer,ouvrirModification,modifier,ajouter} from "./inventory.js"
-import { calculeKpis } from "./ui.js"
+import { calculeKpis ,calculePercentage} from "./ui.js"
 const inventaire=document.getElementById("inventaire")
 const sections=document.querySelectorAll("main section")
 const navButtons=document.querySelectorAll(".nav-btn")
@@ -187,4 +187,8 @@ let aromatiquepercentage=(percentage.length/tolatcate.length)*100
 console.log(aromatiquepercentage)
 if(kpis){
     calculeKpis()
+}
+
+if(percentage){
+    calculePercentage()
 }

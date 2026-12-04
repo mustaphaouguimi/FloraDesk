@@ -1,6 +1,7 @@
 
 const plantsContainer=document.getElementById("plants-container")
 const kpis=document.getElementById("kpis")
+const percentage=document.getElementById("percentage")
 export function afficherplant(plantes){
     const card=`<div  class="w-full max-w-64 bg-gray-100 border border-[#2d9a6a] rounded-2xl p-3 flex flex-col gap-3">
                 <div class="bg-[#2aa1e0] rounded-xl h-44 flex items-center justify-center overflow-hidden">
@@ -59,7 +60,7 @@ let totalCategories=new Set(
 console.log(totalCategories.size)
 let stockcritique=plantes.filter(plante=>plante.quantity<=5)
 console.log(stockcritique.length)
-let percentage=plantes.filter(plante=>plante.category==="Aromatique")
+let percentagear=plantes.filter(plante=>plante.category==="Aromatique")
 console.log("pecetage",percentage)
 
 export function calculeKpis(){
@@ -72,7 +73,6 @@ export function calculeKpis(){
                         <span class="text-lg font-bold text-gray-900">${totalCategories.size}</span>
                         <p class="text-xs text-gray-500">Référances</p>
                     </div>
-
                 </div>
                 <div class="bg-gray-100 rounded-xl p-4 flex items-center gap-3  min-w-0">
                     <div>
@@ -106,4 +106,54 @@ export function calculeKpis(){
     `
 }
 
+
+let OrnementalePercentage=plantes.filter(plante=>plante.category==="Plante ornementale")
+let fruitières=plantes.filter(plante=>plante.category==="Arbre fruitier")
+let aromatique=plantes.filter(plante=>plante.category==="Aromatique")
+let intérieur=plantes.filter(plante=>plante.category==="Plante d'intérieur")
+let succulente=plantes.filter(plante=>plante.category==="Succulente")
+let len=plantes.length
+
+
+export function calculePercentage(){
+    percentage.innerHTML+=`
+    <div class="flex flex-col gap-3 w-full sm:min-w-44 sm:w-auto">
+                            <div class="flex items-center justify-between gap-6">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full bg-[#2d9a6a] inline-block"></span>
+                                    <span class="text-sm font-medium text-gray-700">Ornementale</span>
+                                </div>
+                                <span class="text-sm font-medium text-gray-800">${(OrnementalePercentage.length/len)*100} %</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-6">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full bg-[#2aa1e0] inline-block"></span>
+                                    <span class="text-sm font-medium text-gray-700">Aromatique</span>
+                                </div>
+                                <span class="text-sm font-medium text-gray-800">${(aromatique.length/len)*100} %</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-6">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full bg-[#f5b82e] inline-block"></span>
+                                    <span class="text-sm font-medium text-gray-700">Fruitières</span>
+                                </div>
+                                <span class="text-sm font-medium text-gray-800">${(fruitières.length/len)*100} %</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-6">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full bg-[#f5b82e] inline-block"></span>
+                                    <span class="text-sm font-medium text-gray-700">Succulente</span>
+                                </div>
+                                <span class="text-sm font-medium text-gray-800">${(succulente.length/len)*100} %</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-6">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full bg-[#f5b82e] inline-block"></span>
+                                    <span class="text-sm font-medium text-gray-700">intérieur</span>
+                                </div>
+                                <span class="text-sm font-medium text-gray-800">${(intérieur.length/len)*100} %</span>
+                            </div>
+                        </div>
+    `
+}
 
