@@ -51,12 +51,10 @@ console.log(typeof(plantes.quantity))
 const qteTotal=plantes.reduce((acc,plante)=>{
     return acc + Number(plante.quantity)
 },0)
-console.log("gati",qteTotal)
 
 let totalCategories=new Set(
     plantes.map(plante=>(plante.category))
 )
-console.log(totalCategories.size)
 let stockcritique=plantes.filter(plante=>plante.quantity<=5)
 console.log(stockcritique.length)
 let percentagear=plantes.filter(plante=>plante.category==="Aromatique")
@@ -122,35 +120,35 @@ export function calculePercentage(){
                                     <span class="w-3 h-3 rounded-full bg-[#2d9a6a] inline-block"></span>
                                     <span class="text-sm font-medium text-gray-700">Ornementale</span>
                                 </div>
-                                <span class="text-sm font-medium text-gray-800">${(OrnementalePercentage.length/len)*100} %</span>
+                                <span class="text-sm font-medium text-gray-800">${((OrnementalePercentage.length/len)*100).toFixed(2)} %</span>
                             </div>
                             <div class="flex items-center justify-between gap-6">
                                 <div class="flex items-center gap-2.5">
                                     <span class="w-3 h-3 rounded-full bg-[#2aa1e0] inline-block"></span>
                                     <span class="text-sm font-medium text-gray-700">Aromatique</span>
                                 </div>
-                                <span class="text-sm font-medium text-gray-800">${(aromatique.length/len)*100} %</span>
+                                <span class="text-sm font-medium text-gray-800">${((aromatique.length/len)*100).toFixed(2)} %</span>
                             </div>
                             <div class="flex items-center justify-between gap-6">
                                 <div class="flex items-center gap-2.5">
                                     <span class="w-3 h-3 rounded-full bg-[#f5b82e] inline-block"></span>
                                     <span class="text-sm font-medium text-gray-700">Fruitières</span>
                                 </div>
-                                <span class="text-sm font-medium text-gray-800">${(fruitières.length/len)*100} %</span>
+                                <span class="text-sm font-medium text-gray-800">${((fruitières.length/len)*100).toFixed(2)} %</span>
                             </div>
                             <div class="flex items-center justify-between gap-6">
                                 <div class="flex items-center gap-2.5">
                                     <span class="w-3 h-3 rounded-full bg-[black] inline-block"></span>
                                     <span class="text-sm font-medium text-gray-700">Succulente</span>
                                 </div>
-                                <span class="text-sm font-medium text-gray-800">${(succulente.length/len)*100} %</span>
+                                <span class="text-sm font-medium text-gray-800">${((succulente.length/len)*100).toFixed(2)} %</span>
                             </div>
                             <div class="flex items-center justify-between gap-6">
                                 <div class="flex items-center gap-2.5">
                                     <span class="w-3 h-3 rounded-full bg-[blue] inline-block"></span>
                                     <span class="text-sm font-medium text-gray-700">intérieur</span>
                                 </div>
-                                <span class="text-sm font-medium text-gray-800">${(intérieur.length/len)*100} %</span>
+                                <span class="text-sm font-medium text-gray-800">${((intérieur.length/len)*100).toFixed(2)} %</span>
                             </div>
                         </div>
     `
