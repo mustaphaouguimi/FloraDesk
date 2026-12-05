@@ -102,7 +102,6 @@ export function ajouter(name,price,category,quantity,image){
         category,quantity,
 image: image || "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=400&q=80"
     }
-    console.log("image",image)
     plantes.push(newPlant)
     localStorage.setItem("plantes",JSON.stringify(plantes))
 

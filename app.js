@@ -1,6 +1,7 @@
 import { afficher ,rechercherPlantes,supprimer,ouvrirModification,modifier,ajouter} from "./inventory.js"
 import { calculeKpis ,calculePercentage,displayAdvice,displayWeather} from "./ui.js"
 import { getWeather } from "./weather.js"
+import {updateDialog,updateForm,priceRegix,nameRegix,categoryRegix,quantityRegix} from "./validation.js"
 const inventaire=document.getElementById("inventaire")
 const sections=document.querySelectorAll("main section")
 const navButtons=document.querySelectorAll(".nav-btn")
@@ -22,7 +23,7 @@ navButtons.forEach(button=>{
             section.classList.add("hidden")
         })
     const page=button.dataset.page
-    document.getElementById(page)?.classList.remove("hidden")
+    document.getElementById(page).classList.remove("hidden")
     })
     
 })
@@ -34,23 +35,23 @@ const overlay=document.getElementById("sidebar-overlay")
 
 function openSidebar(){
     sidebar.classList.remove("-translate-x-full")
-        overlay?.classList.remove("hidden")
+        overlay.classList.remove("hidden")
 
 }
 function closeSideBar(){
     sidebar.classList.add("-translate-x-full")
-    overlay?.classList.add("hidden")
+    overlay.classList.add("hidden")
 }
 
-menuToggle?.addEventListener("click",openSidebar);
-closeSideBarbtn?.addEventListener("click",closeSideBar)
-overlay?.addEventListener("click",closeSideBar)
+menuToggle.addEventListener("click",openSidebar);
+closeSideBarbtn.addEventListener("click",closeSideBar)
+overlay.addEventListener("click",closeSideBar)
 
-document.querySelectorAll(".nav-btn").forEach(btn=>{
+navButtons.forEach(btn=>{
     btn.addEventListener("click",()=>{
-        if(window.innerWidth<768){
+        
             closeSideBar()
-        }
+        
     })
 })
 
@@ -81,12 +82,7 @@ plantsContainer.addEventListener("click",(e)=>{
     }
 })
 
-const updateDialog=document.getElementById("updateDialog")
-const updateForm=document.getElementById("updateForm")
-const priceRegix=/^\d{1,6}(.d{1,2})?$/
-const nameRegix=/^[A-Za-zÀ-ÿ' -]{2,50}$/
-const categoryRegix=/^[A-Za-zÀ-ÿ' -]{2,50}$/
-const quantityRegix=/^\d+$/  
+  
 
 updateForm.addEventListener("submit", (e)=>{
     e.preventDefault()
@@ -145,9 +141,6 @@ if(kpis){
 if(percentage){
     calculePercentage()
 }
-
-
-
 
 async function searchWeather(){
     const city=cityInput.value.trim()
