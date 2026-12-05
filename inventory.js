@@ -64,7 +64,6 @@ export function rechercherPlantes(rechercher ,categorie,tri){
 const btnSupprimer=document.getElementById("btn-supprimer")
 const plantsContainer=document.getElementById("plants-container")
 
-
 export function supprimer(id){
     let plantes=JSON.parse(localStorage.getItem("plantes"))
   console.log(plantes)

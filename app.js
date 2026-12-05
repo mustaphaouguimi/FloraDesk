@@ -27,31 +27,24 @@ navButtons.forEach(button=>{
     })
     
 })
-
 const menuToggle=document.getElementById("menu-toggle")
 const sidebar=document.getElementById("sidebar")
 const closeSideBarbtn=document.getElementById("close-sidebar")
-const overlay=document.getElementById("sidebar-overlay")
 
 function openSidebar(){
     sidebar.classList.remove("-translate-x-full")
-        overlay.classList.remove("hidden")
 
 }
 function closeSideBar(){
     sidebar.classList.add("-translate-x-full")
-    overlay.classList.add("hidden")
 }
 
 menuToggle.addEventListener("click",openSidebar);
 closeSideBarbtn.addEventListener("click",closeSideBar)
-overlay.addEventListener("click",closeSideBar)
 
 navButtons.forEach(btn=>{
     btn.addEventListener("click",()=>{
-        
             closeSideBar()
-        
     })
 })
 
@@ -167,3 +160,4 @@ cityInput.addEventListener("keydown",(e)=>{
         searchWeather()
     }
 })
+
