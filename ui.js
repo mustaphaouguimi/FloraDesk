@@ -2,6 +2,10 @@
 const plantsContainer=document.getElementById("plants-container")
 const kpis=document.getElementById("kpis")
 const percentage=document.getElementById("percentage")
+let plantes=JSON.parse(localStorage.getItem("plantes"))
+
+
+
 export function afficherplant(plantes){
     const card=`<div  class="w-full max-w-64 bg-gray-100 border border-[#2d9a6a] rounded-2xl p-3 flex flex-col gap-3">
                 <div class="bg-[#2aa1e0] rounded-xl h-44 flex items-center justify-center overflow-hidden">
@@ -36,17 +40,12 @@ export function afficherplant(plantes){
            
  plantsContainer.innerHTML+=card
 }
-let plantes=JSON.parse(localStorage.getItem("plantes"))
 
-for (const element of plantes) {
- console.log(element.price,typeof element.quantity)   
-}
+
 const valeurTotal=plantes.reduce((acc,plante)=>{
     return acc+(plante.price*plante.quantity)
 },0)
 
-console.log(valeurTotal)
-console.log(typeof(plantes.quantity))
 
 const qteTotal=plantes.reduce((acc,plante)=>{
     return acc + Number(plante.quantity)
@@ -56,9 +55,7 @@ let totalCategories=new Set(
     plantes.map(plante=>(plante.category))
 )
 let stockcritique=plantes.filter(plante=>plante.quantity<=5)
-console.log(stockcritique.length)
 let percentagear=plantes.filter(plante=>plante.category==="Aromatique")
-console.log("pecetage",percentage)
 
 export function calculeKpis(){
     kpis.innerHTML+=`

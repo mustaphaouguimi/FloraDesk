@@ -33,7 +33,6 @@ export function afficherPlantes(liste){
         afficherplant(plante)
     })
 }
-console.log(plantes)
 
 export function rechercherPlantes(rechercher ,categorie,tri){
     const plantes=JSON.parse(localStorage.getItem("plantes")) 

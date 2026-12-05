@@ -11,7 +11,6 @@ const tripar=document.getElementById("tripar")
 let kpis=document.getElementById("kpis")
 const cityInput=document.getElementById("city-input")
 const searchBtn=document.getElementById("search-city")
-console.log(tripar)
 navButtons.forEach(button=>{
     button.addEventListener('click',()=>{
         navButtons.forEach(btn=>{
@@ -92,13 +91,9 @@ const quantityRegix=/^\d+$/
 updateForm.addEventListener("submit", (e)=>{
     e.preventDefault()
 const editPlant= document.getElementById("editPlant").value.trim()
-console.log(editPlant)
 const plantName= document.getElementById("plantName").value.trim()
-console.log(plantName)
 const plantPrice=(document.getElementById("plantPrice").value)
-console.log(plantPrice)
 const category=document.getElementById("category").value.trim()
-console.log(category)
 const quantity=(document.getElementById("quantity").value)
 if(!nameRegix.test(plantName)){
     alert("nom invalid: utilisez 2 à 30 lettres")
@@ -176,6 +171,6 @@ async function searchWeather(){
 searchBtn.addEventListener("click",searchWeather)
 cityInput.addEventListener("keydown",(e)=>{
     if(e.key==="Enter"){
-        searchWeather
+        searchWeather()
     }
 })
