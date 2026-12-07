@@ -1,5 +1,6 @@
-import {afficherplant} from "./ui.js"
-let plantes=JSON.parse(localStorage.getItem("plantes")) 
+import {afficherplant,calculeKpis,calculePercentage} from "./ui.js"
+let plantes=JSON.parse(localStorage.getItem("plantes"))
+console.log(plantes)
 
 export async function afficher() {
     try {
@@ -10,18 +11,19 @@ export async function afficher() {
         const data = await response.json()
         console.log(data)
         plantes=data.plants
-        console.log("pl",plantes)
         localStorage.setItem("plantes",JSON.stringify(plantes))
         }
         plantes.forEach((element) => {
             afficherplant(element)
         });
+        calculeKpis(plantes)
+        calculePercentage(plantes)
     } catch (error) {
         console.log(error)
     }
 }
 
-export function afficherPlantes(liste){
+ function afficherPlantes(liste){
     const container= document.getElementById("plants-container")
     container.textContent="";
     if(liste.length===0){
@@ -35,7 +37,6 @@ export function afficherPlantes(liste){
 }
 
 export function rechercherPlantes(rechercher ,categorie,tri){
-    const plantes=JSON.parse(localStorage.getItem("plantes")) 
     const resultat=plantes.filter(plante=>{
         const matchName=plante.name.toLowerCase().includes(rechercher.toLowerCase())
         const matchCategory=categorie==="" || plante.category===categorie;
@@ -61,13 +62,9 @@ export function rechercherPlantes(rechercher ,categorie,tri){
     afficherPlantes(resultat)
 }
 
-const btnSupprimer=document.getElementById("btn-supprimer")
-const plantsContainer=document.getElementById("plants-container")
+
 
 export function supprimer(id){
-    let plantes=JSON.parse(localStorage.getItem("plantes"))
-  console.log(plantes)
-
     plantes=plantes.filter(plante=>plante.id!=id);
     localStorage.setItem("plantes",JSON.stringify(plantes))
     afficherPlantes(plantes)
@@ -75,7 +72,6 @@ export function supprimer(id){
 }
 
 export function ouvrirModification(id){
-    const plantes=JSON.parse(localStorage.getItem('plantes'))
     const plante=plantes.find(p=>p.id==id)
     if(!plante) return
     document.getElementById("editPlant").value=plante.id
@@ -87,13 +83,11 @@ export function ouvrirModification(id){
 }
 
 export function modifier(id,name,price,category,quantity){
-    let plantes=JSON.parse(localStorage.getItem("plantes"))
     plantes=plantes.map(p=>p.id==id?{...p,name,price,category,quantity}:p)
     localStorage.setItem("plantes",JSON.stringify(plantes))
 }
 
 export function ajouter(name,price,category,quantity,image){
-    const plantes=JSON.parse(localStorage.getItem('plantes'))
     const newPlant={
         id:Date.now(),
         name,

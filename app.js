@@ -12,6 +12,7 @@ const tripar=document.getElementById("tripar")
 let kpis=document.getElementById("kpis")
 const cityInput=document.getElementById("city-input")
 const searchBtn=document.getElementById("search-city")
+
 navButtons.forEach(button=>{
     button.addEventListener('click',()=>{
         navButtons.forEach(btn=>{
@@ -30,7 +31,15 @@ navButtons.forEach(button=>{
 const menuToggle=document.getElementById("menu-toggle")
 const sidebar=document.getElementById("sidebar")
 const closeSideBarbtn=document.getElementById("close-sidebar")
-
+console.log(document.images)
+for (const element of document.images) {
+    console.log(element)
+    
+}
+console.log("Nombre d'images:", document.images.length);
+Array.from(document.images).forEach(img=>{
+    console.log("inm",img.src)
+})
 function openSidebar(){
     sidebar.classList.remove("-translate-x-full")
 
@@ -47,6 +56,8 @@ navButtons.forEach(btn=>{
             closeSideBar()
     })
 })
+let plantes=JSON.parse(localStorage.getItem("plantes")) 
+console.log(plantes)
 
 if(inventaire){
     afficher()
