@@ -36,7 +36,7 @@
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
         </div>
-        <nav class="flex flex-col mt-16 gap-2">
+        <!-- <nav class="flex flex-col mt-16 gap-2">
             <button data-page="dashboard"
                 class="nav-btn active flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all">
                 <i class="fa-solid fa-house w-4"></i>
@@ -49,7 +49,24 @@
                 class="nav-btn flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all">
                 <i class="fa-solid fa-cloud-sun w-4"></i>
                 Météo</button>
-        </nav>
+        </nav> -->
+        <nav class="flex flex-col mt-16 gap-2">
+    <a href="index.html"
+        class="nav-btn active flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all">
+        <i class="fa-solid fa-house w-4"></i>
+        Tableau de bord
+    </a>
+    <a href="plantes.html"
+        class="nav-btn flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all">
+        <i class="fa-solid fa-seedling w-4"></i>
+        Plantes
+    </a>
+    <a href="meteo.html"
+        class="nav-btn flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all">
+        <i class="fa-solid fa-cloud-sun w-4"></i>
+        Météo
+    </a>
+</nav>
     </aside>
     <main class="min-h-screen md:ml-64 p-4 md:p-6">
         <section id="dashboard" class="dashboard">
@@ -75,128 +92,8 @@
         </section>
 
 
-        <section id="inventaire" class="hidden">
-            <h2 class="text-xl font-bold text-gray-800 mb-4">Inventaire des plantes</h2>
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                <div class="relative w-full lg:w-72">
-                    <input type="text" id="search-plant" placeholder="Rechercher..."
-                        class="w-full  bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-sm outline-none focus:ring-2 focus:ring-[#315343]">
-                    <i
-                        class="fa-solid fa-magnifying-glass text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                </div>
-                <div class="flex flex-wrap items-center gap-3">
-                    <div class="relative">
-                        <select name="filtercategorie" id="filtercategorie"
-                            class="bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-sm outline-none">
-                            <option value="">catégorie</option>
-                            <option value="Aromatique">Aromatique</option>
-                            <option value="Plante d'intérieur">Plante d'intérieur</option>
-                            <option value="Arbre fruitier">Arbre fruitier</option>
-                            <option value="Succulente">Succulente</option>
-                            <option value="Plante ornementale">Plante ornementale</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-3">
-                    <div class="relative">
-                        <select name="tripar" id="tripar"
-                            class="bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-sm outline-none">
-                            <option value="">tri par</option>
-                            <option value="nom (A-Z)">nom (A-Z)</option>
-                            <option value="nom (Z-A)">nom (Z-A)</option>
-                            <option value="prix croissant">prix croissant</option>
-                            <option value="prix décroissant">prix décroissant</option>
-                            <option value="quantité">quantité</option>
-                        </select>
-                    </div>
-                </div>
-                <button id="addplant" type="button"
-                    class="bg-[#315343] active:scale-95 text-white gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all cursor-pointer">
-                    Ajouter une plante</button>
-            </div>
-
-            <div id="plants-container"
-                class="grid grid-cols-1  sm:grid-cols-2 lg:grid-cols-3  xl:grid-cols-4 gap-5 mt-6 justify-items-center">
-            </div>
-            <dialog id="updateDialog" class="rounded-xl p-6 justify-items-center  left-auto">
-                <form id="updateForm" class="flex flex-col gap-4">
-                    <input type="hidden" id="editPlant">
-                    <label for="plantName">Plant name</label>
-                    <input type="text" id="plantName" placeholder="Plant name"
-                        class="w-50  bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-sm outline-none focus:ring-2 focus:ring-[#315343]">
-                    <label for="plantPrice">price</label>
-                    <input type="number" id="plantPrice" placeholder="price"
-                        class="w-50  bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-sm outline-none focus:ring-2 focus:ring-[#315343]">
-                    <label for="category">category</label>
-                    <select name="filtercategorie" id="category"
-                        class="w-50  bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-sm outline-none focus:ring-2 focus:ring-[#315343]">
-                        <option value="Aromatique">Aromatique</option>
-                        <option value="Plante d'intérieur">Plante d'intérieur</option>
-                        <option value="Arbre fruitier">Arbre fruitier</option>
-                        <option value="Succulente">Succulente</option>
-                        <option value="Plante ornementale">Plante ornementale</option>
-                    </select>
-                    
-                    <label for="quantity">quantity</label>
-                    <input type="number" id="quantity" required
-                        class="w-50  bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-sm outline-none focus:ring-2 focus:ring-[#315343]">
-                    <label for="plantImage">image</label>
-                    <input type="url" id="plantImage" placeholder="url"
-                        class="w-50  bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-sm outline-none focus:ring-2 focus:ring-[#315343]">
-                    <button type="submit"
-                        class="bg-[#315343] text-white rounded-lg px-4 py-2 text-sm cursor-pointer">save</button>
-                    <button type="button" id="closebtnupdete"
-                        class="bg-gray-200 rounded-lg px-4 py-2 text-sm cursor-pointer">annuler</button>
-                </form>
-            </dialog>
-        </section>
-        <section id="meteo" class="page hidden">
-            <div>
-                <h2 class="text-2xl font-bold text-teal-900">Méteo</h2>
-                <p class="text-sm text-slate-500 mt-1">Découvrez la méteo d'aujourd'hui et nos consiels pour vos plantes
-                </p>
-            </div>
-            <div class="mt-4 rounded-2xl p-4 text-white bg-[#315343] shadow">
-                <div class="flex-wrap gap-4">
-                    <input type="text" id="city-input" placeholder="choisir une ville"
-                        class="w-50  bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-black outline-none focus:ring-2 focus:ring-[#315343]">
-                    <button id="search-city"
-                        class="w-50  bg-gray-100 rounded-lg py-2.5 pl-10 pr-9 text-gray-400 outline-none focus:ring-2 focus:ring-[#315343] cursor-pointer">
-
-                        Chercher</button>
-                </div>
-                <div id="weather-card" class="hidden">
-                    <div class="mt-6 grid-cols-1 items-center gap-4">
-                        <div class="text-center pr-4">
-                            <h3 id="city-name" class="text-lg font-semibold">Ville</h3>
-                            <p id="temperature" class="text-5xl font-bold"> °C</p>
-                            <P id="weather-description" class="text-lg font-semibold">chargement...</P>
-                        </div>
-                        <ul class="text-xs space-y-2">
-
-                            <li>
-                                <span class="bolck opacity-90">Humidité :</span>
-                                <span id="humidity" class="text-sm font-semibold"> %</span>
-                            </li>
-                            <li>
-                                <span class="bolck opacity-90">Vent :</span>
-                                <span id="wind" class="text-sm font-semibold"> km/h</span>
-                            </li>
-
-
-                        </ul>
-                    </div>
-                </div>
-                <div class="mt-5">
-                    <h2 class="text-lg font-bold text-black-200">consiels de jardinage</h2>
-                    <div class="mt-3 rounded-xl bg-green-100 p-4">
-                        <p id="advice-title" class="font-bold text-teal-900"></p>
-                        <p id="advice-description" class="text-sm text-slate-600 mt-1"></p>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </section>
+       
+        
     </main>
     <script type="module" src="app.js"></script>
 </body>

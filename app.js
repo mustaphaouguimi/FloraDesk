@@ -12,34 +12,22 @@ const tripar=document.getElementById("tripar")
 let kpis=document.getElementById("kpis")
 const cityInput=document.getElementById("city-input")
 const searchBtn=document.getElementById("search-city")
-
-navButtons.forEach(button=>{
-    button.addEventListener('click',()=>{
-        navButtons.forEach(btn=>{
-            btn.classList.remove("active")
-        })
-        button.classList.add("active");
-
-        sections.forEach(section=>{
-            section.classList.add("hidden")
-        })
-    const page=button.dataset.page
-    document.getElementById(page).classList.remove("hidden")
-    })
-    
-})
+const percentage=document.getElementById("percentage")
 const menuToggle=document.getElementById("menu-toggle")
 const sidebar=document.getElementById("sidebar")
 const closeSideBarbtn=document.getElementById("close-sidebar")
-console.log(document.images)
-for (const element of document.images) {
-    console.log(element)
-    
+const plantes=JSON.parse(localStorage.getItem("plantes")) 
+
+if(kpis){
+
+
+    calculeKpis(plantes)
 }
-console.log("Nombre d'images:", document.images.length);
-Array.from(document.images).forEach(img=>{
-    console.log("inm",img.src)
-})
+
+if(percentage){
+    calculePercentage(plantes)
+}
+
 function openSidebar(){
     sidebar.classList.remove("-translate-x-full")
 
@@ -51,13 +39,7 @@ function closeSideBar(){
 menuToggle.addEventListener("click",openSidebar);
 closeSideBarbtn.addEventListener("click",closeSideBar)
 
-navButtons.forEach(btn=>{
-    btn.addEventListener("click",()=>{
-            closeSideBar()
-    })
-})
-let plantes=JSON.parse(localStorage.getItem("plantes")) 
-console.log(plantes)
+
 
 if(inventaire){
     afficher()
@@ -66,11 +48,12 @@ if(inventaire){
 function appliquerFiltres(){
     rechercherPlantes(searchInput.value.trim(), filterSelect.value,tripar.value)
 }
-searchInput.addEventListener("input",appliquerFiltres)
-filterSelect.addEventListener("change",appliquerFiltres)
-tripar.addEventListener("change",appliquerFiltres)
+if(searchInput) searchInput.addEventListener("input",appliquerFiltres)
 
+if(filterSelect) filterSelect.addEventListener("change",appliquerFiltres)
+if(tripar)  tripar.addEventListener("change",appliquerFiltres)
 
+if(plantsContainer){
 plantsContainer.addEventListener("click",(e)=>{
     const btn=e.target.closest(".btn-delate");
     if(btn){
@@ -85,9 +68,9 @@ plantsContainer.addEventListener("click",(e)=>{
         ouvrirModification(btnUpdate.dataset.id)
     }
 })
-
+}
   
-
+if(updateForm) { 
 updateForm.addEventListener("submit", (e)=>{
     e.preventDefault()
 const editPlant= document.getElementById("editPlant").value.trim()
@@ -136,15 +119,10 @@ if(editPlant){
     updateDialog.showModal()
  })
 
-
-
-if(kpis){
-    calculeKpis()
 }
 
-if(percentage){
-    calculePercentage()
-}
+
+
 
 async function searchWeather(){
     const city=cityInput.value.trim()
@@ -164,11 +142,11 @@ async function searchWeather(){
     searchBtn.disabled=false;
     searchBtn.textContent="chercher"
 }
-
+if(searchBtn){
 searchBtn.addEventListener("click",searchWeather)
 cityInput.addEventListener("keydown",(e)=>{
     if(e.key==="Enter"){
         searchWeather()
     }
 })
-
+}

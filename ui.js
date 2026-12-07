@@ -7,7 +7,7 @@ let plantes = JSON.parse(localStorage.getItem("plantes"))
 
 
 export function afficherplant(plantes) {
-    const card = `<div  class="w-full max-w-64 bg-gray-100 border border-[#2d9a6a] rounded-2xl p-3 flex flex-col gap-3">
+    const card = `<div data-id="${plantes.category}"  class="cards w-full max-w-64 bg-gray-100 border border-[#2d9a6a] rounded-2xl p-3 flex flex-col gap-3">
                 <div class="bg-[#2aa1e0] rounded-xl h-44 flex items-center justify-center overflow-hidden">
                     <img src="${plantes.image}" alt="${plantes.name}" class="h-full w-full object-cover">
                 </div>
@@ -42,7 +42,11 @@ export function afficherplant(plantes) {
 }
 
 
-
+let cards=document.querySelectorAll(".cards")
+console.log(cards)
+cards.forEach(card=>{
+    console.log(card)
+})
 
 
 

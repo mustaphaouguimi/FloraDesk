@@ -37,6 +37,8 @@ export async function afficher() {
 }
 
 export function rechercherPlantes(rechercher ,categorie,tri){
+    let plantes=JSON.parse(localStorage.getItem("plantes"))
+
     const resultat=plantes.filter(plante=>{
         const matchName=plante.name.toLowerCase().includes(rechercher.toLowerCase())
         const matchCategory=categorie==="" || plante.category===categorie;
